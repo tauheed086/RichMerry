@@ -1,0 +1,27 @@
+{
+  "name": "richmerry_3d_website",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "chocolate",
+    "richmerry",
+    "3d",
+    "landing-page"
+  ],
+  "author": "RichMerry",
+  "license": "ISC",
+  "description": "RichMerry Premium Chocolates 3D DTC Experience",
+  "devDependencies": {
+    "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "falling-snow": "^1.0.0",
+    "three": "^0.187.0"
+  }
+}

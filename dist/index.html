@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RichMerry Chocolate | Pure Artisanal Indulgence</title>
+  <meta name="description"
+    content="RichMerry Chocolate. Great tasting chocolate with 100% pure cocoa butter. 3 Chocolates × 3 Shapes = 9 Signature Pieces. Handcrafted with love.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/assets/products/richmerry_logo_transparent.png">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts & Custom Styles -->
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" crossorigin src="/assets/index-CsZKSYxk.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Daxz2A4x.css">
+</head>
+
+<body class="theme-milk antialiased">
+
+  <!-- Film Grain Overlay (Mode Chocolate signature) -->
+  <div class="noise"></div>
+
+  <!-- 1. MODE SIGNATURE SLIDING FIXED NAVBAR (Zero Layout Shift) -->
+  <header class="site-header w-full px-4 sm:px-8 md:px-12 border-none">
+    <div class="max-w-7xl mx-auto relative flex items-center justify-between min-h-[44px]">
+
+      <!-- Left Anchor: Mobile Hamburger Menu Button -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-[44px] sm:min-w-[120px] md:min-w-[160px]">
+        <button id="mobile-menu-toggle"
+          class="md:hidden p-2 text-[var(--theme-text-secondary)] hover:text-white transition-colors"
+          aria-label="Open navigation menu">
+          <i data-lucide="menu" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+        </button>
+      </div>
+
+      <!-- Center Nav Group: Exactly Centered (ABOUT | [LOGO + NAME] | SHOP) -->
+      <div class="absolute left-1/2 -translate-x-1/2 flex items-center gap-6 sm:gap-10 md:gap-14">
+        <!-- ABOUT Link -->
+        <a href="#about-richmerry" onclick="window.scrollToSection('about-richmerry')"
+          class="hidden md:inline-block font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.25em] text-[var(--theme-text-secondary)] hover:text-white transition-colors">
+          ABOUT
+        </a>
+
+        <!-- Centered RichMerry Unified Brand Lockup (Royal Crest Logo + Gold Brand Name) -->
+        <a href="#" class="nav-brand-logo inline-flex items-center justify-center gap-2 sm:gap-3 select-none"
+          aria-label="RichMerry Home">
+          <img src="/assets/branding/nav-logo-icon.png" alt="RichMerry Crest" class="nav-emblem-icon" />
+          <img src="/assets/branding/richmerry-gold-logo.png" alt="RICHMERRY" class="richmerry-gold-brand" />
+        </a>
+
+        <!-- SHOP Link -->
+        <a href="#box-builder" onclick="window.scrollToSection('box-builder')"
+          class="hidden md:inline-block font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.25em] text-[var(--theme-text-secondary)] hover:text-white transition-colors">
+          SHOP
+        </a>
+      </div>
+
+      <!-- Right Icons: Account silhouette + Orange Cart Basket -->
+      <div class="flex items-center justify-end gap-5 sm:gap-7 min-w-[44px] sm:min-w-[120px] md:min-w-[160px]">
+
+        <!-- User Account Silhouette Icon (in periwinkle blue as in reference) -->
+        <a href="https://wa.me/918689903043?text=Hello%20RichMerry!" target="_blank" title="Account / Concierge"
+          class="hidden sm:inline-flex text-[var(--theme-text-secondary)] hover:text-white transition-colors">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path
+              d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
+          </svg>
+        </a>
+
+        <!-- Mode-style Orange Shopping Basket Icon (Exact match to reference image) -->
+        <button onclick="window.scrollToSection('box-builder')" title="Custom Box / Basket"
+          class="relative group p-1 transition-transform hover:scale-110 active:scale-95">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 40 40" fill="none">
+            <!-- Basket Body -->
+            <path d="M7 16H33L29 34H11L7 16Z" fill="#FC8A62" />
+            <!-- Basket Handles -->
+            <path d="M12 16L16 6M28 16L24 6" stroke="#FC8A62" stroke-width="2.8" stroke-linecap="round" />
+            <!-- Basket Rim -->
+            <path d="M5 16H35" stroke="#FC8A62" stroke-width="2.8" stroke-linecap="round" />
+            <!-- Weave Slots -->
+            <path d="M15 22V28M20 22V28M25 22V28" stroke="#0D103C" stroke-width="2" stroke-linecap="round"
+              opacity="0.35" />
+          </svg>
+          <span id="nav-cart-count"
+            class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--theme-accent-1)] text-[#0D103C] font-heading font-black text-[9px] flex items-center justify-center shadow">
+            0
+          </span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobile-menu"
+      class="hidden md:hidden mt-3 py-4 px-6 bg-[var(--theme-surface)]/95 backdrop-blur-xl border border-[var(--theme-border)] rounded-2xl space-y-3 text-sm font-heading font-bold uppercase shadow-2xl max-h-[75vh] overflow-y-auto">
+      <a href="#hero-section" onclick="window.scrollToSection('hero-section')"
+        class="block py-1 text-[var(--theme-text-secondary)] hover:text-white">Hero</a>
+      <a href="#about-richmerry" onclick="window.scrollToSection('about-richmerry')"
+        class="block py-1 text-[var(--theme-text-secondary)] hover:text-white">Who We Are</a>
+      <a href="#about-usps" onclick="window.scrollToSection('about-usps')"
+        class="block py-1 text-[var(--theme-text-secondary)] hover:text-white">The Craft</a>
+      <a href="#box-builder" onclick="window.scrollToSection('box-builder')"
+        class="block py-1 text-[var(--theme-text-secondary)] hover:text-white">Build A Box</a>
+      <a href="#us-vs-them" onclick="window.scrollToSection('us-vs-them')"
+        class="block py-1 text-[var(--theme-text-secondary)] hover:text-white">Us Vs. Them</a>
+      <a href="#hampers-section" onclick="window.scrollToSection('hampers-section')"
+        class="block py-1 text-[var(--theme-text-secondary)] hover:text-white">Gift Hampers</a>
+      <div class="pt-3  flex flex-col gap-1 text-xs font-mono text-[var(--theme-accent-1)]">
+        <a href="tel:8689903043">Call: 8689903043</a>
+        <a href="tel:8928033913">Call: 89280 33913</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. MODE SIGNATURE HERO SECTION WITH THE 3 INTERACTIVE CHOCOLATES (DARK, MILK, WHITE) -->
+  <section id="hero-section"
+    class="hero pt-20 sm:pt-28 md:pt-36 pb-10 sm:py-8 px-4 text-center relative overflow-hidden flex flex-col items-center justify-center">
+
+    <!-- 1. THE 3 HERO CHOCOLATES (SINGLE-SWIPE CAROUSEL ON MOBILE, 3-COL ON DESKTOP) -->
+    <div class="w-full max-w-6xl mx-auto px-0 sm:px-4 pt-1 pb-2">
+      <!-- Mobile Carousel Viewport (Smooth single-swipe viewport) -->
+      <div id="hero-carousel-viewport" class="overflow-hidden w-full md:overflow-visible">
+        <div id="hero-chocolate-carousel" class="flex transition-transform duration-350 ease-out md:transition-none md:grid md:grid-cols-3 gap-0 md:gap-8 lg:gap-12 items-end pb-2">
+
+          <!-- ============================================== -->
+          <!-- 1. DARK CHOCOLATE (Heart: Almond + Kaju)        -->
+          <!-- ============================================== -->
+          <div id="hero-card-dark"
+            class="hero-chocolate-item group flex flex-col items-center justify-center relative cursor-pointer w-full flex-shrink-0 md:w-auto md:flex-shrink"
+            data-theme="dark">
+            <!-- 3D Perspective Stage -->
+            <div class="hero-3d-stage relative w-full aspect-square max-w-[270px] sm:max-w-[340px] flex items-center justify-center my-1 sm:my-2">
+
+              <!-- Floating Mode Circular Badge -->
+              <div class="absolute -top-1 left-2 sm:left-6 z-30 product-circle-badge float-badge"
+                style="background: #A5B0F3; color: #0D103C;">
+                <span class="text-xl sm:text-2xl leading-none font-heading font-black">70<span class="text-[10px] sm:text-xs">%</span></span>
+                <span class="text-[9px] sm:text-[10px] uppercase tracking-wider font-mono font-bold">cocoa</span>
+              </div>
+
+              <!-- The Real High-Res Clean Transparent Chocolate Image with native 3D splash -->
+              <div class="chocolate-float-wrap float-dark w-full h-full flex items-center justify-center">
+                <img src="/assets/product-image/hero/dark-nuts-heart-clean.png" alt="Dark Chocolate Heart with Nuts"
+                  class="chocolate-img-3d relative z-10 max-h-[220px] sm:max-h-[310px] w-auto object-contain filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)]" />
+              </div>
+            </div>
+
+            <!-- Dynamic 3D Levitation Shadow -->
+            <div
+              class="floating-shadow w-36 sm:w-52 h-3.5 sm:h-4 rounded-[100%] bg-black/60 filter blur-md pointer-events-none -mt-1 mb-2">
+            </div>
+
+            <!-- Bottom Title Only (Zero tags, clean Mode benchmark) -->
+            <div class="mt-2 text-center">
+              <h3
+                class="font-heading font-black text-lg sm:text-2xl uppercase tracking-[0.2em] text-[var(--theme-text-secondary)] group-hover:text-white">
+                DARK CHOCOLATE
+              </h3>
+            </div>
+          </div>
+
+          <!-- ============================================== -->
+          <!-- 2. MILK CHOCOLATE (Square: Coconut)            -->
+          <!-- ============================================== -->
+          <div id="hero-card-milk"
+            class="hero-chocolate-item active group flex flex-col items-center justify-center relative cursor-pointer w-full flex-shrink-0 md:w-auto md:flex-shrink"
+            data-theme="milk">
+            <!-- 3D Perspective Stage -->
+            <div class="hero-3d-stage relative w-full aspect-square max-w-[270px] sm:max-w-[340px] flex items-center justify-center my-1 sm:my-2">
+
+              <!-- Floating Mode Circular Badge -->
+              <div class="absolute -top-1 left-2 sm:left-6 z-30 product-circle-badge float-badge"
+                style="background: #FFF17D; color: #0D103C;">
+                <span class="text-xl sm:text-2xl leading-none font-heading font-black">38<span class="text-[10px] sm:text-xs">%</span></span>
+                <span class="text-[9px] sm:text-[10px] uppercase tracking-wider font-mono font-bold">Belgian</span>
+              </div>
+
+              <!-- The Real High-Res Clean Transparent Chocolate Image with native 3D splash -->
+              <div class="chocolate-float-wrap float-milk w-full h-full flex items-center justify-center">
+                <img src="/assets/product-image/hero/milk-coconut-clean.png" alt="Milk Chocolate Square with Coconut"
+                  class="chocolate-img-3d relative z-10 max-h-[220px] sm:max-h-[310px] w-auto object-contain filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)]" />
+              </div>
+            </div>
+
+            <!-- Dynamic 3D Levitation Shadow -->
+            <div
+              class="floating-shadow w-36 sm:w-52 h-3.5 sm:h-4 rounded-[100%] bg-black/60 filter blur-md pointer-events-none -mt-1 mb-2">
+            </div>
+
+            <!-- Bottom Title Only (Zero tags, clean Mode benchmark) -->
+            <div class="mt-2 text-center">
+              <h3
+                class="font-heading font-black text-lg sm:text-2xl uppercase tracking-[0.2em] text-[var(--theme-text-secondary)] group-hover:text-white">
+                MILK CHOCOLATE
+              </h3>
+            </div>
+          </div>
+
+          <!-- ============================================== -->
+          <!-- 3. WHITE CHOCOLATE (Flower: Hazelnut)           -->
+          <!-- ============================================== -->
+          <div id="hero-card-white"
+            class="hero-chocolate-item group flex flex-col items-center justify-center relative cursor-pointer w-full flex-shrink-0 md:w-auto md:flex-shrink"
+            data-theme="white">
+            <!-- 3D Perspective Stage -->
+            <div class="hero-3d-stage relative w-full aspect-square max-w-[270px] sm:max-w-[340px] flex items-center justify-center my-1 sm:my-2">
+
+              <!-- Floating Mode Circular Badge -->
+              <div class="absolute -top-1 left-2 sm:left-6 z-30 product-circle-badge float-badge"
+                style="background: #FAF3E8; color: #15110E;">
+                <span class="text-xl sm:text-xl leading-none font-heading font-black">100<span class="text-[10px] sm:text-xs">%</span></span>
+                <span class="text-[8px] sm:text-[9px] uppercase tracking-wider font-mono font-bold">Cocoa Butter</span>
+              </div>
+
+              <!-- The Real High-Res Clean Transparent Chocolate Image with native 3D splash -->
+              <div class="chocolate-float-wrap float-white w-full h-full flex items-center justify-center">
+                <img src="/assets/product-image/hero/white-haz-clean.png" alt="White Chocolate Flower with Hazelnut"
+                  class="chocolate-img-3d relative z-10 max-h-[220px] sm:max-h-[310px] w-auto object-contain filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)]" />
+              </div>
+            </div>
+
+            <!-- Dynamic 3D Levitation Shadow -->
+            <div
+              class="floating-shadow w-36 sm:w-52 h-3.5 sm:h-4 rounded-[100%] bg-black/60 filter blur-md pointer-events-none -mt-1 mb-2">
+            </div>
+
+            <!-- Bottom Title Only (Zero tags, clean Mode benchmark) -->
+            <div class="mt-2 text-center">
+              <h3
+                class="font-heading font-black text-lg sm:text-2xl uppercase tracking-[0.2em] text-[var(--theme-text-secondary)] group-hover:text-white">
+                WHITE CHOCOLATE
+              </h3>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mobile Touch Carousel Navigation Pills (Mode Benchmark) -->
+      <div id="hero-mobile-dots" class="flex md:hidden items-center justify-center gap-2 pt-3 pb-1 select-none">
+        <button onclick="window.selectMobileHeroSlide(0)" class="hero-dot px-3.5 py-1 rounded-full text-[11px] font-heading font-bold uppercase tracking-wider transition-all" data-slide="0">
+          Dark
+        </button>
+        <button onclick="window.selectMobileHeroSlide(1)" class="hero-dot active px-3.5 py-1 rounded-full text-[11px] font-heading font-bold uppercase tracking-wider transition-all" data-slide="1">
+          Milk
+        </button>
+        <button onclick="window.selectMobileHeroSlide(2)" class="hero-dot px-3.5 py-1 rounded-full text-[11px] font-heading font-bold uppercase tracking-wider transition-all" data-slide="2">
+          White
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. HEADLINE & VALUE PROPOSITION (FOLLOWING THE IMAGES - IMMEDIATE DISPLAY NO FADE-IN) -->
+    <div id="hero-cta-block" class="max-w-4xl mx-auto space-y-4 px-4 text-center my-6 sm:my-10">
+
+      <h1
+        class="text-3xl sm:text-5xl md:text-7xl font-display font-bold tracking-normal text-[var(--theme-text-secondary)] leading-[1.14]">
+        <span id="hero-headline-main">Great tasting chocolate</span><br>
+        <span id="hero-headline-flavor" class="italic font-normal">without the extra sugar</span>
+      </h1>
+
+      <!-- Quick Action Pill Buttons (Mode Style) -->
+      <!-- <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+        <button onclick="window.scrollToSection('box-builder')" class="mode-btn mode-btn-primary">
+          <span>Build Your Bespoke Box</span>
+        </button>
+        <button onclick="window.scrollToSection('about-richmerry')" class="mode-btn mode-btn-coral">
+          <span>Who We Are</span>
+        </button>
+      </div> -->
+
+    </div>
+
+  </section>
+
+  <!-- 4. MODE SIGNATURE HORIZONTAL 3D STOP-MOTION ANIMATION USPs -->
+  <section id="about-usps" class="scroll-reveal usps usps-home px-4 py-8 sm:py-10 max-w-7xl mx-auto">
+
+    <!-- USP 1: RADICALLY LESS SUGAR (Seesaw Balance Scale Animation) -->
+    <div class="usp-wrapper">
+      <div class="usp-anim-box">
+        <picture>
+          <source srcset="/assets/sprites/scale-seesaw.webp" type="image/webp">
+          <img src="/assets/sprites/scale-seesaw.gif" alt="Balance scale with sugar swinging like a seesaw"
+            loading="lazy" />
+        </picture>
+      </div>
+      <div class="usp__content">
+        <h2 class="h3 t_uppercase font-display">RADICALLY LESS SUGAR</h2>
+        <p class="font-heading">
+          Contains 94% less sugar than traditional chocolate bars.
+          <br>
+          Low sugar chocolate, without skipping dessert.
+        </p>
+      </div>
+    </div>
+
+    <!-- USP 2: ALL-NATURAL INGREDIENTS (Cocoa Pod to Chocolate Transformation Animation) -->
+    <div class="usp-wrapper">
+      <div class="usp-anim-box">
+        <picture>
+          <source srcset="/assets/sprites/cocoa-transform.webp" type="image/webp">
+          <img src="/assets/sprites/cocoa-transform.gif" alt="Cocoa seed blooming and transforming into chocolate"
+            loading="lazy" />
+        </picture>
+      </div>
+      <div class="usp__content">
+        <h2 class="h3 t_uppercase font-display">ALL-NATURAL INGREDIENTS</h2>
+        <p class="font-heading">
+          Made with real ingredients you can pronounce.
+          <br>
+          Real cocoa butter, fair-trade cocoa, nothing artificial.
+        </p>
+      </div>
+    </div>
+
+    <!-- USP 3: SWEETENED BY MONK FRUIT (Natural Plant Leaves Animation) -->
+    <div class="usp-wrapper">
+      <div class="usp-anim-box">
+        <picture>
+          <source srcset="/assets/sprites/fruit-sway.webp" type="image/webp">
+          <img src="/assets/sprites/fruit-sway.gif" alt="Sweetened by monk fruit plant with green leaves"
+            loading="lazy" />
+        </picture>
+      </div>
+      <div class="usp__content">
+        <h2 class="h3 t_uppercase font-display">SWEETENED BY MONK FRUIT</h2>
+        <p class="font-heading">
+          Delicious, natural sweetness without any sugar, calories or aftertaste.
+          <br>
+          Naturally sweetened with monk fruit instead of sugar.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 5. INTRODUCING RICHMERRY / WHO WE ARE SECTION (LOCKED OPTION 2 - MODE LUXURY BENCHMARK) -->
+  <section id="about-richmerry" class="scroll-reveal relative w-full overflow-hidden py-16 sm:py-24 lg:py-32 min-h-[600px] lg:min-h-[680px] flex items-center justify-center">
+
+    <!-- Decorative Left Flank: Authentic Milk Chocolate Bar & Creamy Splash (Zero Cropping Anchor) -->
+    <div class="who-flank who-flank-left pointer-events-none select-none absolute z-0 left-0 top-0 w-28 sm:w-44 md:w-56 lg:w-[360px] xl:w-[410px]">
+      <div class="who-flank-inner">
+        <picture>
+          <source media="(min-width: 768px)" srcset="/assets/branding/testimonials-milk-desktop.png" />
+          <img src="/assets/branding/testimonials-milk-mobile.png" alt="RichMerry Artisanal Milk Chocolate with Creamy Splash" class="w-full h-auto object-contain" loading="lazy" />
+        </picture>
+      </div>
+    </div>
+
+    <!-- Floating Milk Pearl Droplet (Mode Chocolate Benchmark) -->
+    <div class="who-floating-pearl pointer-events-none select-none absolute z-10 left-[14%] sm:left-[17%] md:left-[20%] top-[14%] sm:top-[16%] w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-white via-[#FFF9F0] to-[#E3D6C5] shadow-[0_6px_18px_rgba(0,0,0,0.25)]"></div>
+
+    <!-- Decorative Right Flank: Authentic Dark Chocolate Bar & Dark Liquid Splash (Zero Cropping Anchor) -->
+    <div class="who-flank who-flank-right pointer-events-none select-none absolute z-0 right-0 bottom-0 w-28 sm:w-44 md:w-56 lg:w-[350px] xl:w-[400px]">
+      <div class="who-flank-inner">
+        <picture>
+          <source media="(min-width: 768px)" srcset="/assets/branding/testimonials-dark-desktop.png" />
+          <img src="/assets/branding/testimonials-dark-mobile.png" alt="RichMerry Artisanal Dark Chocolate with Swirling Splash" class="w-full h-auto object-contain" loading="lazy" />
+        </picture>
+      </div>
+    </div>
+
+    <!-- Inner Elevated Content Container -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+      <!-- Crown Eyebrow -->
+      <div class="mb-6 sm:mb-8">
+        <div
+          class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[var(--theme-surface)]/80 border border-[var(--theme-border)] text-xs font-heading font-bold uppercase tracking-[0.25em] text-[var(--theme-accent-1)] shadow-sm backdrop-blur-sm">
+          <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+          <span>Who We Are</span>
+        </div>
+      </div>
+
+      <!-- Giant Editorial Manifesto Statement (Mode Benchmark) -->
+      <div class="space-y-4 sm:space-y-6 mb-10 sm:mb-14">
+        <h2 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold text-white tracking-tight leading-[1.12] max-w-4xl mx-auto">
+          “Real chocolate should never hide behind <span class="text-[var(--theme-accent-1)] italic font-normal">palm oil or waxy fillers</span>.”
+        </h2>
+        <p class="text-base sm:text-xl text-[var(--theme-text-muted)] font-heading max-w-2xl mx-auto leading-relaxed">
+          Crafted with 100% pure Belgian cocoa butter, slow-roasted whole nuts, and an authentic 34°C body melt.
+        </p>
+      </div>
+
+      <!-- 3 Giant Minimalist Stat Pillars (Mode Benchmark) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6 lg:gap-10 max-w-4xl mx-auto py-8 sm:py-12 border-y border-[var(--theme-border)]/60 mb-10 sm:mb-12">
+
+        <!-- Stat 1 -->
+        <div class="space-y-2 text-center">
+          <div class="text-5xl sm:text-6xl lg:text-7xl font-display font-extrabold text-[var(--theme-accent-1)] tracking-tight">
+            100%
+          </div>
+          <div class="text-sm sm:text-base font-heading font-bold uppercase tracking-wider text-white">
+            Pure Cocoa Butter
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--theme-text-muted)] max-w-[240px] mx-auto leading-relaxed font-heading">
+            Imported Belgian foundation. Zero hydrogenated vegetable oil.
+          </p>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="space-y-2 text-center sm:border-x sm:border-[var(--theme-border)]/60 sm:px-4">
+          <div class="text-5xl sm:text-6xl lg:text-7xl font-display font-extrabold text-white tracking-tight">
+            34°C
+          </div>
+          <div class="text-sm sm:text-base font-heading font-bold uppercase tracking-wider text-white">
+            Natural Body Melt
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--theme-text-muted)] max-w-[240px] mx-auto leading-relaxed font-heading">
+            Tempered to snap with clarity and melt like velvet on the tongue.
+          </p>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="space-y-2 text-center">
+          <div class="text-5xl sm:text-6xl lg:text-7xl font-display font-extrabold text-[var(--theme-accent-2)] tracking-tight">
+            0%
+          </div>
+          <div class="text-sm sm:text-base font-heading font-bold uppercase tracking-wider text-white">
+            Waxy Fillers
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--theme-text-muted)] max-w-[240px] mx-auto leading-relaxed font-heading">
+            Only hand-sorted California almonds, Goan cashews & hazelnuts.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button onclick="window.scrollToSection('box-builder')" class="mode-btn mode-btn-primary">
+          <span>Build Your Bespoke Box</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+        <button onclick="window.scrollToSection('hampers-section')" class="mode-btn mode-btn-coral">
+          <span>Explore Festive Hampers</span>
+        </button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 6. INTERACTIVE "BUILD YOUR GIFT BOX" (Mode DTC Pack Builder) -->
+  <section id="box-builder" class="scroll-reveal py-12 sm:py-16 px-4 max-w-7xl mx-auto ">
+
+    <div class="text-center mb-8 sm:mb-10 space-y-3">
+      <div class="text-xs font-heading font-bold uppercase tracking-widest text-[var(--theme-accent-2)]">
+        Direct-to-Consumer Customization
+      </div>
+      <h2 class="text-4xl sm:text-6xl font-display font-extrabold uppercase text-white tracking-tight">
+        Build Your Bespoke Box
+      </h2>
+      <p class="text-[var(--theme-text-muted)] text-base max-w-2xl mx-auto">
+        Choose your box size (9 or 12 cavity), tap your favorite chocolates from the catalog to fill your tray, and send
+        your exact order to WhatsApp in one click.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: Box Tray Visualizer -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- Box Size Tabs -->
+        <div
+          class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-2 sm:p-2.5 rounded-2xl bg-[var(--theme-surface)] border border-[var(--theme-border)]">
+          <div class="flex items-center gap-2">
+            <button data-box-size="box-9"
+              class="flex-1 sm:flex-none px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-[var(--theme-accent-1)] text-[var(--theme-bg)] font-heading font-bold text-xs uppercase tracking-wider transition-all text-center">
+              9 Cavity Box
+            </button>
+            <button data-box-size="box-12"
+              class="flex-1 sm:flex-none px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-transparent text-[var(--theme-text-secondary)] hover:text-white font-heading font-bold text-xs uppercase tracking-wider transition-all text-center">
+              12 Cavity Box
+            </button>
+          </div>
+          <div id="box-counter"
+            class="text-xs font-mono text-white bg-[var(--theme-bg)] px-3.5 py-1.5 rounded-xl border border-[var(--theme-border)] text-center sm:text-right">
+            <span class="text-[var(--theme-accent-1)] font-bold">0</span> / 9 Pieces
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 rounded-full bg-[var(--theme-surface)] overflow-hidden">
+          <div id="box-progress-fill"
+            class="h-full bg-gradient-to-r from-[var(--theme-accent-1)] to-[var(--theme-accent-2)] transition-all duration-300 w-0">
+          </div>
+        </div>
+
+        <!-- The Physical Cavity Tray -->
+        <div id="box-tray-grid">
+          <!-- Rendered via src/box-builder.js -->
+        </div>
+
+        <!-- Presets -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs font-heading">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[var(--theme-text-secondary)] uppercase text-[11px] sm:text-xs">Auto Fill:</span>
+            <button id="preset-chef-mix"
+              class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--theme-surface)] hover:bg-[var(--theme-accent-1)] hover:text-[var(--theme-bg)] text-white border border-[var(--theme-border)] transition-colors text-[11px] sm:text-xs">
+              Chef's Mix
+            </button>
+            <button id="preset-dark-mix"
+              class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--theme-surface)] hover:bg-[var(--theme-accent-1)] hover:text-[var(--theme-bg)] text-white border border-[var(--theme-border)] transition-colors text-[11px] sm:text-xs">
+              Dark Lover's
+            </button>
+            <button id="preset-milk-white"
+              class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--theme-surface)] hover:bg-[var(--theme-accent-1)] hover:text-[var(--theme-bg)] text-white border border-[var(--theme-border)] transition-colors text-[11px] sm:text-xs">
+              Milk & White
+            </button>
+          </div>
+          <button id="box-clear-btn"
+            class="text-[var(--theme-accent-2)] hover:underline flex items-center gap-1 font-bold uppercase text-[11px] sm:text-xs">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear Tray
+          </button>
+        </div>
+
+        <!-- Flavor Quick-Picker (Tap to Add directly to Tray) -->
+        <div id="box-flavor-picker"
+          class="p-3.5 sm:p-5 rounded-2xl bg-[var(--theme-surface)]/70 border border-[var(--theme-border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs uppercase tracking-wider font-heading font-bold text-white flex items-center gap-2">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-[var(--theme-accent-1)]"></i>
+              Tap pieces to add to your tray:
+            </span>
+            <span class="text-[11px] font-mono text-[var(--theme-accent-1)]">11 Artisanal Blends</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <button onclick="window.addChocolateToBox('dark-heart')"
+              class="p-2.5 rounded-xl bg-[var(--theme-bg)]/70 hover:bg-[var(--theme-accent-1)] hover:text-[#0D103C] text-left border border-[var(--theme-border)] transition-all flex items-center gap-2 group">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-[#3D2314] border border-white/20 group-hover:bg-[#0D103C]"></span>
+              <div class="truncate">
+                <div class="font-bold truncate text-[11px]">Dark Almond+Kaju</div>
+                <div class="text-[9px] opacity-70">Heart Silhouette</div>
+              </div>
+            </button>
+            <button onclick="window.addChocolateToBox('dark-square')"
+              class="p-2.5 rounded-xl bg-[var(--theme-bg)]/70 hover:bg-[var(--theme-accent-1)] hover:text-[#0D103C] text-left border border-[var(--theme-border)] transition-all flex items-center gap-2 group">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-[#3D2314] border border-white/20 group-hover:bg-[#0D103C]"></span>
+              <div class="truncate">
+                <div class="font-bold truncate text-[11px]">Dark Coconut</div>
+                <div class="text-[9px] opacity-70">Square Silhouette</div>
+              </div>
+            </button>
+            <button onclick="window.addChocolateToBox('dark-flower')"
+              class="p-2.5 rounded-xl bg-[var(--theme-bg)]/70 hover:bg-[var(--theme-accent-1)] hover:text-[#0D103C] text-left border border-[var(--theme-border)] transition-all flex items-center gap-2 group">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-[#3D2314] border border-white/20 group-hover:bg-[#0D103C]"></span>
+              <div class="truncate">
+                <div class="font-bold truncate text-[11px]">Dark Hazelnut</div>
+                <div class="text-[9px] opacity-70">Flower Silhouette</div>
+              </div>
+            </button>
+            <button onclick="window.addChocolateToBox('milk-heart')"
+              class="p-2.5 rounded-xl bg-[var(--theme-bg)]/70 hover:bg-[var(--theme-accent-1)] hover:text-[#0D103C] text-left border border-[var(--theme-border)] transition-all flex items-center gap-2 group">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-[#7B4C28] border border-white/20 group-hover:bg-[#0D103C]"></span>
+              <div class="truncate">
+                <div class="font-bold truncate text-[11px]">Milk Almond+Kaju</div>
+                <div class="text-[9px] opacity-70">Heart Silhouette</div>
+              </div>
+            </button>
+            <button onclick="window.addChocolateToBox('milk-square')"
+              class="p-2.5 rounded-xl bg-[var(--theme-bg)]/70 hover:bg-[var(--theme-accent-1)] hover:text-[#0D103C] text-left border border-[var(--theme-border)] transition-all flex items-center gap-2 group">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-[#7B4C28] border border-white/20 group-hover:bg-[#0D103C]"></span>
+              <div class="truncate">
+                <div class="font-bold truncate text-[11px]">Milk Coconut</div>
+                <div class="text-[9px] opacity-70">Square Silhouette</div>
+              </div>
+            </button>
+            <button onclick="window.addChocolateToBox('milk-flower')"
+              class="p-2.5 rounded-xl bg-[var(--theme-bg)]/70 hover:bg-[var(--theme-accent-1)] hover:text-[#0D103C] text-left border border-[var(--theme-border)] transition-all flex items-center gap-2 group">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-[#7B4C28] border border-white/20 group-hover:bg-[#0D103C]"></span>
+              <div class="truncate">
+                <div class="font-bold truncate text-[11px]">Milk Hazelnut</div>
+                <div class="text-[9px] opacity-70">Flower Silhouette</div>
+              </div>
+            </button>
+            <button onclick="window.addChocolateToBox('white-heart')"
+              class="p-2.5 rounded-xl bg-[var(--theme-bg)]/70 hover:bg-[var(--theme-accent-1)] hover:text-[#0D103C] text-left border border-[var(--theme-border)] transition-all flex items-center gap-2 group">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-[#F5E6CA] border border-white/20 group-hover:bg-[#0D103C]"></span>
+              <div class="truncate">
+                <div class="font-bold truncate text-[11px]">White Almond+Kaju</div>
+                <div class="text-[9px] opacity-70">Heart Silhouette</div>
+              </div>
+            </button>
+            <button onclick="window.addChocolateToBox('white-square')"
+              class="p-2.5 rounded-xl bg-[var(--theme-bg)]/70 hover:bg-[var(--theme-accent-1)] hover:text-[#0D103C] text-left border border-[var(--theme-border)] transition-all flex items-center gap-2 group">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-[#F5E6CA] border border-white/20 group-hover:bg-[#0D103C]"></span>
+              <div class="truncate">
+                <div class="font-bold truncate text-[11px]">White Coconut</div>
+                <div class="text-[9px] opacity-70">Square Silhouette</div>
+              </div>
+            </button>
+            <button onclick="window.addChocolateToBox('white-flower')"
+              class="p-2.5 rounded-xl bg-[var(--theme-bg)]/70 hover:bg-[var(--theme-accent-1)] hover:text-[#0D103C] text-left border border-[var(--theme-border)] transition-all flex items-center gap-2 group">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-[#F5E6CA] border border-white/20 group-hover:bg-[#0D103C]"></span>
+              <div class="truncate">
+                <div class="font-bold truncate text-[11px]">White Hazelnut</div>
+                <div class="text-[9px] opacity-70">Flower Silhouette</div>
+              </div>
+            </button>
+            <button onclick="window.addChocolateToBox('dual-dark-white')"
+              class="p-2.5 rounded-xl bg-[var(--theme-bg)]/70 hover:bg-[var(--theme-accent-1)] hover:text-[#0D103C] text-left border border-[var(--theme-border)] transition-all flex items-center gap-2 group">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#3D2314] to-[#F5E6CA] border border-white/20"></span>
+              <div class="truncate">
+                <div class="font-bold truncate text-[11px]">Dual Dark & White</div>
+                <div class="text-[9px] opacity-70">Heart Silhouette</div>
+              </div>
+            </button>
+            <button onclick="window.addChocolateToBox('dual-milk-white')"
+              class="p-2.5 rounded-xl bg-[var(--theme-bg)]/70 hover:bg-[var(--theme-accent-1)] hover:text-[#0D103C] text-left border border-[var(--theme-border)] transition-all flex items-center gap-2 group">
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#7B4C28] to-[#F5E6CA] border border-white/20"></span>
+              <div class="truncate">
+                <div class="font-bold truncate text-[11px]">Dual Milk & White</div>
+                <div class="text-[9px] opacity-70">Heart Silhouette</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Summary & Order Dispatch -->
+      <div class="lg:col-span-5 space-y-6">
+        <div
+          class="p-5 sm:p-8 rounded-3xl sm:rounded-[2rem] bg-[var(--theme-surface)] border border-[var(--theme-border)] space-y-6 shadow-2xl">
+
+          <div class="border-b border-[var(--theme-border)] pb-4">
+            <h3 class="text-xl sm:text-2xl font-display font-extrabold uppercase text-white">Your Custom Box</h3>
+            <p class="text-xs text-[var(--theme-text-muted)] mt-0.5">Freshly hand-tempered upon confirmation</p>
+          </div>
+
+          <!-- Selected List -->
+          <div id="box-summary-list" class="max-h-[260px] overflow-y-auto pr-1"></div>
+
+          <!-- Packaging Note -->
+          <div class="p-3.5 sm:p-4 rounded-2xl bg-[var(--theme-bg)]/80 border border-[var(--theme-border)] text-xs space-y-1">
+            <div class="text-[var(--theme-accent-1)] font-bold uppercase text-[11px] sm:text-xs">Gold Cavity Liner Included</div>
+            <p class="text-[var(--theme-text-secondary)] text-[10px] sm:text-[11px] leading-relaxed">
+              Packaged in a rigid keepsake box with protective gold-foil dividers, airtight velvet seal, and satin
+              ribbon.
+            </p>
+          </div>
+
+          <!-- Direct WhatsApp Dispatch Button -->
+          <button id="box-order-whatsapp-btn"
+            class="w-full mode-btn mode-btn-primary !py-3.5 sm:!py-4 text-xs sm:text-sm justify-center shadow-lg">
+            <i data-lucide="message-circle" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+            <span>Order Box on WhatsApp</span>
+          </button>
+
+          <!-- Direct Phone numbers -->
+          <div class="text-center pt-2 text-xs font-mono text-[var(--theme-text-muted)]">
+            <span>Or call our concierge:</span>
+            <div class="flex items-center justify-center gap-4 mt-1 font-bold text-[var(--theme-accent-1)]">
+              <a href="tel:8689903043" class="hover:underline">8689903043</a>
+              <span>|</span>
+              <a href="tel:8928033913" class="hover:underline">89280 33913</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 7. MODE "US VS. THEM" COMPARISON SECTION -->
+  <section id="us-vs-them" class="scroll-reveal py-12 sm:py-16 px-4 max-w-5xl mx-auto ">
+
+    <div class="text-center mb-8 sm:mb-10 space-y-3">
+      <div class="text-xs font-heading font-bold uppercase tracking-widest text-[var(--theme-accent-1)]">
+        See How We Stack Up
+      </div>
+      <h2 class="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold uppercase text-white tracking-tight">
+        Us vs. Them
+      </h2>
+      <p class="text-[var(--theme-text-muted)] text-sm sm:text-base max-w-xl mx-auto">
+        We cut out the hard-to-pronounce additives, hydrogenated palm oils, and cheap fillers. See how RichMerry stacks
+        up against traditional brands.
+      </p>
+    </div>
+
+    <!-- Mode Table Styling -->
+    <div
+      class="overflow-x-auto rounded-2xl sm:rounded-[2rem] border border-[var(--theme-border)] bg-[var(--theme-surface)] shadow-2xl">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr
+            class="border-b border-[var(--theme-border)] bg-[var(--theme-bg)]/60 text-[11px] sm:text-xs font-heading font-bold uppercase tracking-wider">
+            <th class="py-3.5 sm:py-5 px-3 sm:px-6 text-[var(--theme-text-secondary)]">Feature</th>
+            <th class="py-3.5 sm:py-5 px-3 sm:px-6 text-[var(--theme-accent-1)] bg-[var(--theme-accent-1)]/10">RichMerry Chocolate</th>
+            <th class="py-3.5 sm:py-5 px-3 sm:px-6 text-[var(--theme-text-secondary)]/60">Traditional Brands</th>
+          </tr>
+        </thead>
+        <tbody id="comparison-table-body">
+          <!-- Rendered via src/main.js -->
+        </tbody>
+      </table>
+    </div>
+    <div class="block sm:hidden text-[10px] font-mono text-center text-[var(--theme-text-muted)] mt-2">← Swipe to compare features →</div>
+
+  </section>
+
+  <!-- 8. GIFT BOXES & HAMPERS SHOWCASE (Pages 8-9 of Catalog) -->
+  <section id="hampers-section" class="scroll-reveal py-12 sm:py-16 px-4 max-w-7xl mx-auto ">
+
+    <div class="text-center mb-8 sm:mb-10 space-y-3">
+      <div class="text-xs font-heading font-bold uppercase tracking-widest text-[var(--theme-accent-2)]">
+        Presentation & Hampers
+      </div>
+      <h2 class="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold uppercase text-white tracking-tight">
+        Rigid Boxes & Hampers
+      </h2>
+      <p class="text-[var(--theme-text-muted)] text-sm sm:text-base max-w-xl mx-auto">
+        Designed for milestone celebrations, luxury weddings, and corporate gifting.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+
+      <!-- 9 Cavity Card -->
+      <div
+        class="rounded-3xl sm:rounded-[2.5rem] bg-[var(--theme-surface)] border border-[var(--theme-border)] p-5 sm:p-8 flex flex-col justify-between shadow-xl">
+        <div>
+          <div
+            class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[var(--theme-bg)] mb-6 p-2 flex items-center justify-center">
+            <img src="/assets/products/gift_box_9_cavity.png" alt="9 Cavity Box"
+              class="max-h-full w-auto object-contain">
+          </div>
+          <span
+            class="px-3 py-1 rounded-full text-[10px] font-mono uppercase bg-[var(--theme-accent-1)] text-[var(--theme-bg)] font-bold">
+            9 Cavity (3×3)
+          </span>
+          <h3 class="text-xl sm:text-2xl font-display font-extrabold uppercase text-white mt-3">
+            9 Cavity Box
+          </h3>
+          <p class="text-xs text-[var(--theme-text-muted)] mt-2 leading-relaxed">
+            Houses the complete 9 signature pieces or your custom curated mix. Elegantly finished with gold dividers.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 flex items-center justify-between">
+          <span class="text-xs font-mono text-[var(--theme-accent-1)]">Price on request</span>
+          <a href="https://wa.me/918689903043?text=Hello%20RichMerry!%20I%20want%20to%20order%20the%209%20Cavity%20Box."
+            target="_blank" class="mode-btn mode-btn-primary !py-2 !px-5 !text-xs">
+            Order
+          </a>
+        </div>
+      </div>
+
+      <!-- 12 Cavity Card -->
+      <div
+        class="rounded-3xl sm:rounded-[2.5rem] bg-[var(--theme-surface)] border border-[var(--theme-border)] p-5 sm:p-8 flex flex-col justify-between shadow-xl">
+        <div>
+          <div
+            class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[var(--theme-bg)] mb-6 p-2 flex items-center justify-center">
+            <img src="/assets/products/gift_box_12_cavity.png" alt="12 Cavity Box"
+              class="max-h-full w-auto object-contain">
+          </div>
+          <span
+            class="px-3 py-1 rounded-full text-[10px] font-mono uppercase bg-[var(--theme-accent-1)] text-[var(--theme-bg)] font-bold">
+            12 Cavity (4×3)
+          </span>
+          <h3 class="text-xl sm:text-2xl font-display font-extrabold uppercase text-white mt-3">
+            12 Cavity Box
+          </h3>
+          <p class="text-xs text-[var(--theme-text-muted)] mt-2 leading-relaxed">
+            The grand presentation. Accommodates all 9 signature shapes plus our exclusive Dark+White and Milk+White
+            dual blends.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 flex items-center justify-between">
+          <span class="text-xs font-mono text-[var(--theme-accent-1)]">Price on request</span>
+          <a href="https://wa.me/918689903043?text=Hello%20RichMerry!%20I%20want%20to%20order%20the%2012%20Cavity%20Box."
+            target="_blank" class="mode-btn mode-btn-primary !py-2 !px-5 !text-xs">
+            Order
+          </a>
+        </div>
+      </div>
+
+      <!-- Hamper Card -->
+      <div
+        class="rounded-3xl sm:rounded-[2.5rem] bg-[var(--theme-card)] border-2 border-[var(--theme-accent-2)] p-5 sm:p-8 flex flex-col justify-between shadow-2xl relative">
+        <div
+          class="absolute -top-3 right-6 px-4 py-1 rounded-full bg-[var(--theme-accent-2)] text-white font-heading font-bold text-[10px] uppercase tracking-wider">
+          Curated Hamper
+        </div>
+        <div>
+          <div
+            class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[var(--theme-bg)] mb-6 p-2 flex items-center justify-center">
+            <img src="/assets/products/gift_hamper_1.png" alt="Celebration Hamper"
+              class="max-h-full w-auto object-contain">
+          </div>
+          <span
+            class="px-3 py-1 rounded-full text-[10px] font-mono uppercase bg-[var(--theme-accent-1)] text-[var(--theme-bg)] font-bold">
+            Bespoke Keepsake
+          </span>
+          <h3 class="text-xl sm:text-2xl font-display font-extrabold uppercase text-white mt-3">
+            Gift Hamper
+          </h3>
+          <p class="text-xs text-[var(--theme-text-muted)] mt-2 leading-relaxed">
+            A beautiful curated gift hamper packed in a rigid keepsake chest with satin bow, artisanal chocolate boxes,
+            and personalized note card.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 flex items-center justify-between">
+          <span class="text-xs font-mono text-[var(--theme-accent-1)]">Price on request</span>
+          <a href="https://wa.me/918689903043?text=Hello%20RichMerry!%20I%20want%20to%20enquire%20about%20the%20Gift%20Hamper."
+            target="_blank" class="mode-btn mode-btn-coral !py-2 !px-5 !text-xs">
+            Enquire
+          </a>
+        </div>
+      </div>
+          <span class="text-xs font-mono text-[var(--theme-accent-1)]">Price on request</span>
+          <a href="https://wa.me/918689903043?text=Hello%20RichMerry!%20I%20want%20to%20enquire%20about%20the%20Gift%20Hamper."
+            target="_blank" class="mode-btn mode-btn-coral !py-2 !px-5 !text-xs">
+            Enquire
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 9. MODE TESTIMONIALS SLIDER ("A LITTLE SWEET TALK") -->
+  <section class="scroll-reveal py-12 sm:py-16 px-4 text-center max-w-5xl mx-auto ">
+    <div class="text-xs font-heading font-bold uppercase tracking-widest text-[var(--theme-accent-1)] mb-2">
+      Customer Love
+    </div>
+    <h2
+      class="text-2xl sm:text-3xl font-display font-extrabold uppercase text-[var(--theme-text-secondary)] mb-6 sm:mb-8">
+      A Little Sweet Talk
+    </h2>
+
+    <div class="space-y-8">
+      <div id="testimonial-quote"
+        class="text-2xl sm:text-4xl font-serif italic font-medium text-white leading-relaxed min-h-[120px] flex items-center justify-center transition-all duration-500">
+        “You’ve revolutionized our celebration gift boxes.”
+      </div>
+      <div class="text-sm font-heading font-bold uppercase tracking-widest text-[var(--theme-accent-2)]"
+        id="testimonial-author">
+        — Ananya S., Mumbai
+      </div>
+
+      <!-- Testimonial Dots & Mode CTA -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
+        <div class="flex items-center justify-center gap-2">
+          <button onclick="window.setTestimonial(0)"
+            class="w-3 h-3 rounded-full bg-[var(--theme-accent-1)] transition-all" id="test-dot-0" aria-label="Review 1"></button>
+          <button onclick="window.setTestimonial(1)" class="w-3 h-3 rounded-full bg-[var(--theme-surface)] transition-all"
+            id="test-dot-1" aria-label="Review 2"></button>
+          <button onclick="window.setTestimonial(2)" class="w-3 h-3 rounded-full bg-[var(--theme-surface)] transition-all"
+            id="test-dot-2" aria-label="Review 3"></button>
+          <button onclick="window.setTestimonial(3)" class="w-3 h-3 rounded-full bg-[var(--theme-surface)] transition-all"
+            id="test-dot-3" aria-label="Review 4"></button>
+        </div>
+        <button onclick="window.scrollToSection('box-builder')" class="mode-btn mode-btn-primary px-6 py-2.5 text-xs font-bold uppercase tracking-wider">
+          <span>Buy Now</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. MODE SOCIAL BANNER ("@RICHMERRYCHOCOLATE") -->
+  <section class="scroll-reveal py-10 sm:py-14 px-4 max-w-7xl mx-auto text-center space-y-6 ">
+    <div>
+      <h3 class="text-xs font-heading font-bold uppercase tracking-widest text-[var(--theme-text-secondary)]">Follow
+        Along</h3>
+      <h2 class="text-3xl sm:text-5xl font-display font-extrabold uppercase text-white mt-1">
+        @RICHMERRYCHOCOLATE
+      </h2>
+    </div>
+
+    <!-- Photo Gallery Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div
+        class="aspect-square rounded-2xl overflow-hidden bg-[var(--theme-surface)] p-2 border border-[var(--theme-border)] group">
+        <img src="/assets/products/dark_flower_hazelnut.png" alt="RichMerry"
+          class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500">
+      </div>
+      <div
+        class="aspect-square rounded-2xl overflow-hidden bg-[var(--theme-surface)] p-2 border border-[var(--theme-border)] group">
+        <img src="/assets/products/milk_square_coconut.png" alt="RichMerry"
+          class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500">
+      </div>
+      <div
+        class="aspect-square rounded-2xl overflow-hidden bg-[var(--theme-surface)] p-2 border border-[var(--theme-border)] group">
+        <img src="/assets/products/gift_hamper_2.png" alt="RichMerry"
+          class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500">
+      </div>
+      <div
+        class="aspect-square rounded-2xl overflow-hidden bg-[var(--theme-surface)] p-2 border border-[var(--theme-border)] group">
+        <img src="/assets/products/dual_milk_white.png" alt="RichMerry"
+          class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500">
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. FOOTER -->
+  <footer class="scroll-reveal bg-black/40  py-10 sm:py-12 px-4">
+    <div class="max-w-7xl mx-auto space-y-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center border-b border-[var(--theme-border)] pb-8">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <img src="/assets/branding/richmerry-gold-logo.png" alt="RichMerry"
+              class="h-9 sm:h-10 w-auto object-contain">
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-display font-extrabold uppercase text-white">
+            Treat your inbox to sweet updates & festive catalogs.
+          </h2>
+        </div>
+
+        <form onsubmit="event.preventDefault(); alert('Thank you for subscribing to RichMerry Chocolates!');"
+          class="flex flex-col sm:flex-row gap-3">
+          <input type="email" placeholder="Enter your email" required
+            class="flex-1 px-6 py-4 rounded-full bg-[var(--theme-surface)] border border-[var(--theme-border)] text-white placeholder-[var(--theme-text-secondary)]/50 focus:outline-none focus:border-[var(--theme-accent-1)] text-sm font-heading">
+          <button type="submit" class="mode-btn mode-btn-primary !py-4 text-xs">
+            Sign Up
+          </button>
+        </form>
+      </div>
+
+      <!-- Links & Contact Info -->
+      <div
+        class="flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-heading font-bold uppercase text-[var(--theme-text-secondary)]">
+        <div class="flex flex-wrap items-center justify-center gap-6">
+          <a href="#hero-section" class="hover:text-white transition-colors">Hero</a>
+          <a href="#about-richmerry" class="hover:text-white transition-colors">Who We Are</a>
+          <a href="#box-builder" class="hover:text-white transition-colors">Build A Box</a>
+          <a href="#us-vs-them" class="hover:text-white transition-colors">Us Vs. Them</a>
+          <a href="/Richmerry_Catalog.pdf" download
+            class="text-[var(--theme-accent-1)] hover:underline flex items-center gap-1">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF Catalog
+          </a>
+        </div>
+
+        <div class="text-center md:text-right font-mono text-[11px] text-[var(--theme-text-muted)] space-y-1">
+          <div>Call / WhatsApp: <a href="tel:8689903043" class="text-white hover:underline">8689903043</a> | <a
+              href="tel:89280 33913" class="text-white hover:underline">89280 33913</a></div>
+          <div>© 2026 RichMerry Chocolates. "Premium Chocolates, made with love"</div>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- 12. TASTING NOTES MODAL -->
+  <div id="tasting-modal"
+    class="fixed inset-0 z-50 bg-[var(--theme-bg)]/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div
+      class="relative w-full max-w-2xl rounded-[2.5rem] bg-[var(--theme-surface)] border-2 border-[var(--theme-border)] shadow-2xl overflow-hidden p-6 sm:p-8"
+      id="tasting-modal-body">
+      <!-- Injected via src/main.js -->
+    </div>
+  </div>
+
+  <!-- 13. FLOATING WHATSAPP LAUNCHER (Bottom Right) -->
+  <a href="https://wa.me/918689903043?text=Hello%20RichMerry!%20I%20would%20like%20to%20order%20chocolates."
+    target="_blank"
+    class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-13 h-13 sm:w-16 sm:h-16 p-3 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 group"
+    title="Order on WhatsApp">
+    <i data-lucide="message-circle" class="w-7 h-7 sm:w-8 sm:h-8 fill-current"></i>
+    <span
+      class="absolute right-20 px-4 py-2 rounded-xl bg-[var(--theme-bg)] border border-[var(--theme-border)] text-white text-xs font-heading font-bold uppercase whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+      Order on WhatsApp
+    </span>
+  </a>
+
+  <!-- Main JavaScript Module -->
+
+</body>
+
+</html>
